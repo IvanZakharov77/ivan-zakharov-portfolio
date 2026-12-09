@@ -1,5 +1,7 @@
 # Ivan Zakharov Portfolio
 
+[Open the live portfolio](https://ivanzakharov77.github.io/ivan-zakharov-portfolio/)
+
 English and Albanian personal portfolio with web case studies, graphic design and advertising production. Built with HTML, CSS and JavaScript. Project assets and Inter are served locally.
 
 ## Local preview
