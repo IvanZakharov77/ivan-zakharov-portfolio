@@ -1,11 +1,13 @@
 const gallery = document.querySelector("#gallery");
 const galleryImage = document.querySelector("#gallery-image");
+const galleryStage = document.querySelector(".gallery-stage");
 const galleryZoom = document.querySelector("#gallery-zoom");
 const galleryCaption = document.querySelector("#gallery-caption");
 const galleryClose = document.querySelector("#gallery-close");
 const galleryPrevious = document.querySelector("#gallery-prev");
 const galleryNext = document.querySelector("#gallery-next");
 const galleryDescription = document.querySelector("#gallery-description");
+const gallerySummaryDe = document.querySelector("#gallery-summary-de");
 const galleryFeatures = document.querySelector("#gallery-features");
 const galleryFeaturesTitle = document.querySelector("#gallery-features-title");
 const galleryVisit = document.querySelector("#gallery-visit");
@@ -142,6 +144,18 @@ function setLanguage(next, persist = true) {
 function updateGallery() {
   const image = openProject.images[slide];
   const label = imageLabel(openProject, image);
+  galleryStage.classList.toggle("is-long", Boolean(image.fullPage));
+  galleryStage.classList.toggle("is-mobile-page", image.fullPage === "mobile");
+  if (image.fullPage) {
+    galleryStage.tabIndex = 0;
+    galleryStage.setAttribute("role", "region");
+    galleryStage.setAttribute("aria-label", label);
+  } else {
+    galleryStage.removeAttribute("tabindex");
+    galleryStage.removeAttribute("role");
+    galleryStage.removeAttribute("aria-label");
+  }
+  galleryStage.scrollTop = 0;
   galleryImage.alt = label;
   galleryImage.src = imagePath(openProject, image.filename);
   galleryCaption.textContent = `${label} · ${slide + 1} / ${openProject.images.length}`;
@@ -166,6 +180,8 @@ function showProject(project) {
   document.querySelector("#gallery-title").textContent = title;
   document.querySelector("#gallery-category").textContent = message(project.category);
   galleryDescription.textContent = localized(project.description);
+  gallerySummaryDe.textContent = project.summaryDe || "";
+  gallerySummaryDe.hidden = !project.summaryDe;
   const features = project.features || [];
   galleryFeatures.hidden = !features.length;
   galleryFeaturesTitle.hidden = !features.length;

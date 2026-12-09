@@ -18,6 +18,39 @@ function collection(id, category, title, description, images) {
 }
 
 const projects = [
+  {
+    id: "sparkassen-eisdom",
+    category: "web",
+    title: "Sparkassen-Eisdom",
+    type: ["Figma web design · Germany", "Dizajn web në Figma · Gjermani"],
+    description: [
+      "A German-language website design for the ice arena in Halle (Saale), with desktop and mobile layouts.",
+      "Dizajn në gjermanisht për faqen e arenës së akullit në Halle (Saale), me versione për kompjuter dhe celular."
+    ],
+    features: [
+      ["A homepage that brings together skating, opening hours, tickets and prices",
+       "Kryefaqe me informacion për patinazhin, oraret, biletat dhe çmimet"],
+      ["Sections for schools and groups, business and events",
+       "Seksione për shkolla dhe grupe, biznese dhe evente"],
+      ["A dedicated mobile navigation design",
+       "Dizajn i posaçëm i menusë për celular"]
+    ],
+    summaryDe: "Responsives Webdesign in Figma für den Sparkassen-Eisdom in Halle (Saale). Der Entwurf zeigt die Startseite für Desktop und Smartphone sowie das geöffnete Mobilmenü. Öffnungszeiten, Tickets, Preise und Veranstaltungsangebote sind direkt auf der Startseite zu finden.",
+    cover: "sparkassen-eisdom-cover",
+    images: [
+      { filename: "sparkassen-eisdom-cover", label: ["Desktop homepage", "Kryefaqja në kompjuter"] },
+      { filename: "sparkassen-eisdom-mobile", label: ["Mobile homepage", "Kryefaqja në celular"] },
+      { filename: "sparkassen-eisdom-menu", label: ["Open mobile menu", "Menuja e hapur në celular"] },
+      {
+        filename: "sparkassen-eisdom-desktop-full", fullPage: "desktop",
+        label: ["Full desktop page · scroll to explore", "Faqja e plotë në kompjuter · lëviz për ta parë"]
+      },
+      {
+        filename: "sparkassen-eisdom-mobile-full", fullPage: "mobile",
+        label: ["Full mobile page · scroll to explore", "Faqja e plotë në celular · lëviz për ta parë"]
+      }
+    ]
+  },
   webProject("connexa", "CONNEXA", "connexa.com.ua", "connexa",
     ["E-commerce", "Dyqan online"],
     ["An online store for 3D-printing filament, with a catalogue organised around materials and product variants.",

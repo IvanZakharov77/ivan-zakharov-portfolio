@@ -141,6 +141,10 @@ dialog::backdrop{background:#1b132bd9}
 .gallery-content{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(230px,1fr);gap:20px;padding:20px 22px}
 .gallery-stage{min-height:220px;height:min(59dvh,620px);background:#f1eff5;display:grid;place-items:center}
 .gallery-stage img{width:100%;height:100%;max-height:inherit;min-height:0;object-fit:contain}
+.gallery-stage.is-long{display:block;overflow:auto;overscroll-behavior:contain}
+.gallery-stage.is-long img{height:auto;max-height:none}
+.gallery-stage.is-mobile-page img{max-width:440px;margin-inline:auto}
+.gallery-summary-de{margin-top:12px;padding-inline-start:12px;border-inline-start:2px solid var(--line)}
 .gallery-controls{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:8px;text-align:center;font-size:.78rem}
 .gallery-details{color:var(--muted);font-size:.92rem}
 .gallery-details h3{margin-top:17px;color:var(--ink);font-size:1rem;letter-spacing:-.02em}
