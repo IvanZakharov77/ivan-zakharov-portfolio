@@ -1,17 +1,11 @@
 const gallery = document.querySelector("#gallery");
 const galleryImage = document.querySelector("#gallery-image");
-const galleryStage = document.querySelector(".gallery-stage");
 const galleryZoom = document.querySelector("#gallery-zoom");
 const galleryCaption = document.querySelector("#gallery-caption");
 const galleryClose = document.querySelector("#gallery-close");
 const galleryPrevious = document.querySelector("#gallery-prev");
 const galleryNext = document.querySelector("#gallery-next");
 const galleryDescription = document.querySelector("#gallery-description");
-const gallerySummaryDe = document.querySelector("#gallery-summary-de");
-const galleryFeatures = document.querySelector("#gallery-features");
-const galleryFeaturesTitle = document.querySelector("#gallery-features-title");
-const galleryVisit = document.querySelector("#gallery-visit");
-const galleryCase = document.querySelector("#gallery-case");
 const projectGrid = document.querySelector("#projects");
 const filterStatus = document.querySelector("#filter-status");
 const filters = [...document.querySelectorAll("[data-filter]")];
@@ -57,17 +51,26 @@ function imageLabel(project, image) {
     : `${localized(project.title)} · ${message(image.label)}`;
 }
 
+function projectControl(project, className, label) {
+  const control = create(project.category === "web" ? "a" : "button", className, label);
+  control.setAttribute("aria-label", `${message("view")} · ${localized(project.title)}`);
+  if (project.category === "web") {
+    control.href = `case.html?project=${project.id}`;
+  } else {
+    control.type = "button";
+    control.setAttribute("aria-haspopup", "dialog");
+    control.addEventListener("click", () => showProject(project));
+  }
+  return control;
+}
+
 function buildCard(project) {
   const title = localized(project.title);
   const card = create("article", "project");
   card.dataset.category = project.category;
   card.dataset.project = project.id;
 
-  const cover = create("button", "project-cover");
-  cover.type = "button";
-  cover.setAttribute("aria-label", `${message("view")} · ${title}`);
-  cover.setAttribute("aria-haspopup", "dialog");
-  cover.addEventListener("click", () => showProject(project));
+  const cover = projectControl(project, "project-cover");
   const image = create("img");
   const firstImage = project.images[0];
   image.alt = imageLabel(project, firstImage);
@@ -87,12 +90,7 @@ function buildCard(project) {
     create("p", "", localized(project.description))
   );
   const actions = create("div", "project-actions");
-  const view = create("button", "", message("view"));
-  view.type = "button";
-  view.setAttribute("aria-label", `${message("view")} · ${title}`);
-  view.setAttribute("aria-haspopup", "dialog");
-  view.addEventListener("click", () => showProject(project));
-  actions.append(view);
+  actions.append(projectControl(project, "", message("view")));
   if (project.url) {
     const visit = externalLink(project.url, "", `${message("visit")} ↗`);
     visit.setAttribute("aria-label", `${message("visit")} · ${title}`);
@@ -144,18 +142,6 @@ function setLanguage(next, persist = true) {
 function updateGallery() {
   const image = openProject.images[slide];
   const label = imageLabel(openProject, image);
-  galleryStage.classList.toggle("is-long", Boolean(image.fullPage));
-  galleryStage.classList.toggle("is-mobile-page", image.fullPage === "mobile");
-  if (image.fullPage) {
-    galleryStage.tabIndex = 0;
-    galleryStage.setAttribute("role", "region");
-    galleryStage.setAttribute("aria-label", label);
-  } else {
-    galleryStage.removeAttribute("tabindex");
-    galleryStage.removeAttribute("role");
-    galleryStage.removeAttribute("aria-label");
-  }
-  galleryStage.scrollTop = 0;
   galleryImage.alt = label;
   galleryImage.src = imagePath(openProject, image.filename);
   galleryCaption.textContent = `${label} · ${slide + 1} / ${openProject.images.length}`;
@@ -167,12 +153,6 @@ function setGalleryFullscreen(fullscreen) {
   galleryZoom.setAttribute("aria-label", message(fullscreen ? "shrink" : "expand"));
 }
 
-function setGalleryLink(link, url) {
-  link.hidden = !url;
-  if (url) link.href = url;
-  else link.removeAttribute("href");
-}
-
 function showProject(project) {
   openProject = project;
   slide = 0;
@@ -180,16 +160,8 @@ function showProject(project) {
   document.querySelector("#gallery-title").textContent = title;
   document.querySelector("#gallery-category").textContent = message(project.category);
   galleryDescription.textContent = localized(project.description);
-  gallerySummaryDe.textContent = project.summaryDe || "";
-  gallerySummaryDe.hidden = !project.summaryDe;
-  const features = project.features || [];
-  galleryFeatures.hidden = !features.length;
-  galleryFeaturesTitle.hidden = !features.length;
-  galleryFeatures.replaceChildren(...features.map(feature => create("li", "", localized(feature))));
-  setGalleryLink(galleryVisit, project.url);
-  setGalleryLink(galleryCase, project.caseUrl);
   galleryPrevious.hidden = galleryNext.hidden = project.images.length < 2;
-  setGalleryFullscreen(project.category !== "web");
+  setGalleryFullscreen(true);
   updateGallery();
   gallery.showModal();
   gallery.scrollTop = 0;
