@@ -115,10 +115,7 @@ const projects = [
      "Vizualizime dhe shpalosje ambalazhesh për këpucë, pjesë automjetesh dhe produkte qumështi."], [
     ["arianna", "ARianna shoe box mockup", "Vizualizim i kutisë së këpucëve ARianna"],
     ["li-angel", "Li Angel shoe box mockup", "Vizualizim i kutisë së këpucëve Li Angel"],
-    ["glo", "GLO automotive parts dieline", "Shpalosje ambalazhi për pjesë automjetesh GLO"],
-    ["favorit", "Favorit chain guide box", "Kuti Favorit për udhëzuesin e zinxhirit"],
     ["cc20", "CC20 repair kit box", "Kuti për kompletin e riparimit CC20"],
-    ["ina", "INA / Schaeffler box dieline", "Shpalosje kutie INA / Schaeffler"],
     ["kviten-vacuum", "Kviten vacuum packaging", "Ambalazh vakumi Kviten"],
     ["kviten-cream", "Kviten cream cheese packaging", "Ambalazh Kviten për djathë krem"]
   ]),
